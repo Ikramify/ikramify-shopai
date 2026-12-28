@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.png" width="140" alt="IkramiFy ShopAI logo"></p>
+
 # IkramiFy ShopAI 🍽️
 
 **WhatsApp Business Auto-Reply + Order Manager for small shops & restaurants in Pakistan.**
