@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IkramiFy ShopAI — WhatsApp Auto-Reply & Order Manager</title>
+<meta name="description" content="IkramiFy ShopAI: WhatsApp auto-reply and order manager for small shops and restaurants in Pakistan. Built by Ikramullah Soomro.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2334D399'/><stop offset='1' stop-color='%232DD4BF'/></linearGradient></defs><rect width='100' height='100' rx='24' fill='url(%23g)'/><text x='50' y='68' font-size='52' text-anchor='middle' font-family='Arial' font-weight='bold' fill='%230D1220'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head><body>
+<div class="glow glow1"></div><div class="glow glow2"></div>
+<header class="topbar">
+  <div class="brand"><div class="logo">S</div><div><strong>IkramiFy <span>ShopAI</span></strong><small>WhatsApp Auto-Reply & Order Manager</small></div></div>
+  <div class="shop-chip" id="shopChip">● Demo Kitchen · Open</div>
+</header>
+<nav class="tabs" id="tabs">
+  <button data-tab="dashboard" class="active">📊 Dashboard</button>
+  <button data-tab="orders">🧾 Orders <span class="badge" id="pendingBadge"></span></button>
+  <button data-tab="products">🍽️ Menu</button>
+  <button data-tab="chat">💬 WhatsApp Simulator</button>
+  <button data-tab="report">📈 Daily Report</button>
+  <button data-tab="settings">⚙️ Settings</button>
+  <span class="tab-pill" id="tabPill"></span>
+</nav>
+<main>
+ <!-- DASHBOARD -->
+ <section id="view-dashboard" class="view active">
+  <div class="stats">
+    <div class="card stat rise"><small>Today's Orders</small><h2 data-count id="stOrders">0</h2><p>orders received</p></div>
+    <div class="card stat rise"><small>Today's Revenue</small><h2>Rs. <span data-count id="stRevenue">0</span></h2><p>including delivery</p></div>
+    <div class="card stat rise"><small>Pending</small><h2 data-count id="stPending">0</h2><p>need attention</p></div>
+    <div class="card stat rise"><small>Customers</small><h2 data-count id="stCustomers">0</h2><p>total served</p></div>
+  </div>
+  <div class="grid2">
+    <div class="card rise"><h3>Last 7 Days Sales</h3><div class="chart" id="chart"></div></div>
+    <div class="card rise"><h3>Recent Orders</h3><div id="recentOrders" class="list"></div></div>
+  </div>
+ </section>
+ <!-- ORDERS -->
+ <section id="view-orders" class="view">
+  <div class="row between"><h2>Orders</h2>
+   <div class="filters" id="orderFilters">
+    <button data-f="All" class="chip active">All</button><button data-f="New" class="chip">New</button>
+    <button data-f="Preparing" class="chip">Preparing</button><button data-f="Delivered" class="chip">Delivered</button>
+    <button data-f="Cancelled" class="chip">Cancelled</button></div></div>
+  <div id="ordersList" class="list"></div>
+ </section>
+ <!-- PRODUCTS -->
+ <section id="view-products" class="view">
+  <div class="row between"><h2>Menu / Products</h2><button class="btn primary" onclick="openProduct()">+ Add Item</button></div>
+  <div id="productsGrid" class="grid3"></div>
+ </section>
+ <!-- CHAT -->
+ <section id="view-chat" class="view">
+  <div class="chat-wrap">
+   <div class="card chat-info rise"><h3>Try it like a customer</h3>
+    <p>The bot understands English & Roman Urdu. Try:</p>
+    <div class="chips">
+      <button onclick="quickSend('Assalam-o-Alaikum')">Assalam-o-Alaikum</button>
+      <button onclick="quickSend('menu dikhao')">menu dikhao</button>
+      <button onclick="quickSend('chicken biryani kitne ki hai?')">biryani kitne ki hai?</button>
+      <button onclick="quickSend('order 2 chicken biryani')">order 2 chicken biryani</button>
+      <button onclick="quickSend('timing kya hai?')">timing kya hai?</button>
+      <button onclick="quickSend('delivery charges?')">delivery charges?</button>
+    </div>
+    <p class="muted">Complete an order here and watch it appear live in Orders & Dashboard. Works fully without any API key; add GEMINI_API_KEY for smarter replies.</p>
+    <button class="btn ghost" onclick="resetChat()">↺ New customer chat</button>
+   </div>
+   <div class="phone rise">
+     <div class="phone-head"><div class="avatar">🍽️</div><div><strong id="chatShop">IkramiFy Demo Kitchen</strong><small>online · auto-reply on</small></div></div>
+     <div class="chat-body" id="chatBody"></div>
+     <form class="chat-input" id="chatForm"><input id="chatText" placeholder="Type a message…" autocomplete="off"><button class="btn primary">Send</button></form>
+   </div>
+  </div>
+ </section>
+ <!-- REPORT -->
+ <section id="view-report" class="view">
+  <div class="row between"><h2>Daily Report</h2><div><button class="btn ghost" onclick="copyReport()">⧉ Copy report</button>
+  <button class="btn primary" onclick="downloadReport()">⬇ Export .txt</button></div></div>
+  <div class="stats" id="reportStats"></div>
+  <div class="card rise"><h3>Top Items Today</h3><div id="topItems" class="list"></div></div>
+  <div class="card rise"><h3>Report Preview</h3><pre id="reportText"></pre></div>
+ </section>
+ <!-- SETTINGS -->
+ <section id="view-settings" class="view">
+  <h2>Shop Settings</h2>
+  <form class="card form rise" id="settingsForm">
+    <label>Shop name<input name="shop_name"></label>
+    <label>Tagline<input name="tagline"></label>
+    <label>Timings<input name="timings"></label>
+    <label>Location<input name="location"></label>
+    <label>Delivery fee (Rs.)<input name="delivery_fee" type="number" min="0"></label>
+    <label>Delivery time<input name="delivery_time"></label>
+    <label>Phone<input name="phone"></label>
+    <label class="full">Welcome message<textarea name="welcome_message" rows="2"></textarea></label>
+    <button class="btn primary">Save settings</button>
+  </form>
+  <div class="row between"><h2>FAQs (bot knowledge)</h2><button class="btn primary" onclick="openFaq()">+ Add FAQ</button></div>
+  <div id="faqList" class="list"></div>
+ </section>
+</main>
+<footer>Built by <strong>Ikramullah Soomro</strong> · DevOps Engineer @ <strong>IkramiFy</strong> ·
+ <a href="https://github.com/Ikramify" target="_blank">GitHub</a> ·
+ <a href="https://linktr.ee/ikramportfolio" target="_blank">Portfolio</a> ·
+ <a href="mailto:ikramifystudio@gmail.com">ikramifystudio@gmail.com</a></footer>
+
+<div class="modal-back" id="modalBack"><div class="modal" id="modalBox"></div></div>
+<div class="toasts" id="toasts"></div>
+<script src="/static/app.js"></script>
+</body></html>
