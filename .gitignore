@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+shopai.db
+.pytest_cache/
