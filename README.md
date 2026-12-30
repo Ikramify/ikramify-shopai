@@ -4,7 +4,7 @@
 
 **WhatsApp Business Auto-Reply + Order Manager for small shops & restaurants in Pakistan.**
 
-### ▶️ Live Preview: https://ikramify.github.io/ikramify-shopai/
+### ▶️ Live Preview: https://shopai.ikramify.store/
 
 Open the link and use the whole tool right in your browser — dashboard, orders, menu,
 WhatsApp simulator with auto-replies, settings, FAQs, and daily report. No sign-up, no install.
